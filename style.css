@@ -1,0 +1,85 @@
+ :root{
+      --bg: #0f0f12;
+      --panel: #15161a;
+      --ink: #f3f5f7;
+      --muted: #c9cbd1;
+      --brand: #7b5cff; /* subtle violet accent */
+      --brand-2: #8a5af7;
+      --success: #3bd483;
+      --danger: #ff5a7a;
+      --card: #121317;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+      color:var(--ink); background:linear-gradient(180deg,#0c0c10 0%,#0f1020 100%);
+      -webkit-font-smoothing:antialiased; line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1200px,100%); margin-inline:auto; padding:0 20px}/* Header */
+header{
+  position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(8px);
+  background:rgba(10,10,16,.6); border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{display:flex; align-items:center; gap:10px}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#b18aff); box-shadow:var(--shadow)}
+.brand strong{font-weight:700; letter-spacing:.3px}
+.links{display:none; gap:18px; color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.cta{padding:10px 14px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); border-radius:12px; font-weight:600}
+
+/* Hero */
+.hero{position:relative; overflow:hidden}
+.hero-inner{display:grid; gap:22px; padding:52px 0}
+.eyebrow{color:var(--success); font-weight:700; letter-spacing:.2em; text-transform:uppercase; font-size:12px}
+h1{font-size:36px; line-height:1.1; margin:0}
+.lede{color:var(--muted)}
+.hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+.btn{display:inline-block; padding:12px 18px; border-radius:14px; font-weight:700; border:1px solid rgba(255,255,255,.1)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));}
+.btn.secondary{background:transparent; color:var(--ink)}
+
+.hero-art{background:radial-gradient(1000px 500px at 70% -10%, rgba(139,96,255,.35), transparent 60%);}    
+.hero-art img{width:min(640px,95%); margin:6px auto 0; filter:drop-shadow(0 14px 50px rgba(0,0,0,.55))}
+
+/* Product grid */
+.section{padding:40px 0}
+.section h2{font-size:26px; margin:0 0 14px}
+.products{display:grid; grid-template-columns:1fr; gap:16px}
+.card{background:linear-gradient(180deg,#12131a, #0f1118); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+.card-media{padding:16px; display:grid; place-items:center; background:linear-gradient(180deg,#161824,#11131a)}
+.card-body{padding:16px}
+.price{font-weight:800}
+.rating{color:#ffd76a; font-size:14px}
+.pill{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted)}
+.pill::before{content:"•"}
+.card-actions{display:flex; gap:10px; margin-top:10px}
+.card .btn{flex:1; text-align:center}
+
+/* Value props */
+.props{display:grid; grid-template-columns:1fr; gap:10px; margin-top:8px}
+.prop{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:14px}
+
+/* Banner */
+.banner{margin-top:28px; border:1px dashed rgba(255,255,255,.12); border-radius:16px; padding:16px; text-align:center; color:var(--muted)}
+
+/* Footer */
+footer{margin-top:40px; padding:28px 0 60px; color:var(--muted); border-top:1px solid rgba(255,255,255,.06); background:rgba(0,0,0,.15)}
+.footer-grid{display:grid; grid-template-columns:1fr; gap:18px}
+.foot-legal{opacity:.8; font-size:12px}
+
+/* Desktop */
+@media (min-width: 860px){
+  .links{display:flex}
+  h1{font-size:56px}
+  .hero-inner{grid-template-columns:1.1fr .9fr; align-items:center; padding:72px 0}
+  .hero-art{padding:14px 0}
+  .products{grid-template-columns:repeat(3, 1fr); gap:22px}
+  .props{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
